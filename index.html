@@ -5,9 +5,14 @@
 <title>开源第一课｜认识身边的开源</title>
 <link rel="stylesheet" href="styles/common.css">
 <style>
-:root {--hero-base:#101f51}
+:root {
+  --hero-base:#071d42;
+  --cover-blue:#68c5f5;
+  --cover-gold:#ffc45e;
+  --cover-white:#fff;
+}
 .hero {
-  --cover-shade:linear-gradient(90deg,#101f51 0%,#101f51eb 32%,#101f5170 78%);
+  --cover-shade:linear-gradient(90deg,#071d42 0%,#071d42eb 32%,#071d4270 78%);
   color:#fff;
   background:linear-gradient(0deg,var(--hero-base),transparent 168px),var(--cover-shade),url('campus-cover.webp') center / cover,var(--hero-base);
 }
@@ -24,21 +29,45 @@
 .cover-browse:hover {background:#e3f3ff}
 .cover :focus-visible {outline-color:#a9daff}
 .panel-area {
-  background:linear-gradient(180deg,var(--hero-base) 0,#344f82 48px,#bcdaff 192px,#e5f1ff 420px,var(--paper) 100%);
+  position:relative;
+  isolation:isolate;
+  clip-path:inset(0);
+  background:var(--hero-base);
+}
+.panel-area::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 24% 9% at 91% 58%,color-mix(in srgb,var(--cover-gold) 44%,transparent),transparent),
+    radial-gradient(ellipse 37% 14% at 92% 24%,color-mix(in srgb,var(--cover-white) 40%,transparent),transparent),
+    radial-gradient(ellipse 70% 46% at 100% 43%,var(--cover-blue),transparent),
+    linear-gradient(165deg,var(--hero-base) 42%,#173f6d 74%,var(--cover-blue) 100%);
+}
+.panel-area::after {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:clamp(72px,18vh,160px);
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(var(--hero-base),transparent);
 }
 .panel-stage {
   min-height:calc((100dvh - var(--bar)) * .86);display:grid;align-items:center;
   padding-block:32px;scroll-margin-top:-16px;
 }
 .section {
-  position:relative;margin-block:24px;border:1px solid #9cb9de;border-radius:28px;
-  background:linear-gradient(145deg,#ffffffdf,#edf5ff9c);backdrop-filter:blur(16px);
-  box-shadow:inset 0 1px 0 #fff,0 14px 44px #284b8410;
+  position:relative;margin-block:24px;border:1px solid #ffffff80;border-radius:28px;
+  background:linear-gradient(115deg,#ffffffc9 24%,#ffffff26 100%);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 #ffffffb0,0 14px 44px #071d4229;
 }
 .section > div {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:32px;padding:clamp(24px,5vw,48px)}
 .panel-stage:target .section {border-color:#326cb8}
 .section h2 {font-size:clamp(1.65rem,4vw,2.75rem);line-height:1.2;letter-spacing:-.025em}
-.section p {grid-column:1;max-width:34em;margin-top:12px;color:var(--muted)}
+.section p {grid-column:1;max-width:34em;margin-top:12px;color:#243650}
 .section .actions {grid-column:2;grid-row:1 / span 2;gap:12px}
 .feature {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
@@ -48,7 +77,32 @@
 .feature > div {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:clamp(24px,5vw,64px)}
 .feature p {margin:0}
 .feature-art {display:block;width:100%;height:auto;max-height:min(54dvh,520px);object-fit:contain;object-position:center right;border-radius:24px;align-self:center;translate:8px 0}
-#game .section {background:linear-gradient(135deg,#e5f3ffcf,#f6f9ffd9)}
+.feature-visual {
+  --art-limit:min(54dvh,520px);
+  position:relative;width:min(100%,calc(var(--art-limit) * var(--art-ratio)));
+  justify-self:end;margin:0;translate:8px 0;
+}
+.feature-visual .feature-art {width:100%;max-height:none;margin:0;translate:none}
+.feature-effect {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scan-line,.license-glint,.route-light {opacity:0}
+@media(prefers-reduced-motion:no-preference) {
+  .play-effect .scan-line {animation:phone-scan 900ms ease-in-out both}
+  .play-effect .license-glint {animation:card-glint 480ms ease-out 720ms both}
+  .play-effect .route-light {animation:trace-route 560ms ease-out both}
+  .play-effect .route-light + .route-light {animation-delay:560ms}
+}
+@keyframes phone-scan {
+  0% {opacity:0;transform:translateY(-64px)}
+  24%,68% {opacity:.9}
+  100% {opacity:0;transform:translateY(110px)}
+}
+@keyframes card-glint {
+  45% {opacity:.85}
+}
+@keyframes trace-route {
+  from {opacity:1;stroke-dashoffset:1}
+  to {opacity:.95;stroke-dashoffset:0}
+}
 
 .site-footer {background:#e8f2ff;padding-block:24px}
 .footer-inner {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -61,11 +115,16 @@
   .section .actions {grid-column:1;grid-row:auto;margin-top:8px}
 }
 @media(max-width:620px) {
-  .hero {--cover-shade:linear-gradient(90deg,#101f51ed,#101f51ad)}
+  .hero {--cover-shade:linear-gradient(90deg,#071d42ed,#071d42ad)}
   .cover {min-height:calc(76svh - var(--bar));padding-block:48px}
   .panel-stage {min-height:0;padding-block:16px}
-  .feature {grid-template-columns:minmax(0,1fr);min-height:0}
+  .feature {grid-template-columns:minmax(0,1fr);min-height:0;background:linear-gradient(180deg,#ffffffcf 32%,#ffffff26 100%)}
   .feature-art {width:calc(100% - 48px);max-height:min(32dvh,240px);margin:0 auto 24px;object-position:center;translate:none}
+  .feature-visual {
+    --art-limit:min(32dvh,240px);
+    width:min(calc(100% - 48px),calc(var(--art-limit) * var(--art-ratio)));
+    justify-self:center;margin-bottom:24px;translate:none;
+  }
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .button.level-link:hover:not(:active) {translate:none;box-shadow:none}
@@ -104,13 +163,30 @@
           <p>从扫码、导航和刷视频这些日常场景出发，了解开源是什么，以及许可证如何约定使用、修改和分享。</p>
           <div class="actions"><button class="button" type="button" data-preview="从身边的开源案例出发，读懂许可证，再了解自己可以怎样参与。">预览知识介绍</button></div>
         </div>
-        <img class="feature-art" src="mascot/yaoyao-learn-transparent.png" alt="鳐鳐低头看手机和许可卡" width="1312" height="1199" loading="lazy">
+        <figure class="feature-visual" style="--art-ratio:1.09425">
+          <img class="feature-art" src="mascot/yaoyao-learn-transparent.png" alt="鳐鳐低头看手机和许可卡" width="1312" height="1199" loading="lazy">
+          <svg class="feature-effect" viewBox="0 0 1312 1199" aria-hidden="true">
+            <defs><clipPath id="phone-screen"><path d="M706 921 L853 926 L818 1096 L663 1086 Z"/></clipPath></defs>
+            <g clip-path="url(#phone-screen)">
+              <path class="scan-line" d="M650 978 L862 994" fill="none" stroke="#7ef0ff" stroke-width="15"/>
+            </g>
+            <path class="license-glint" d="M238 913 Q333 919 418 933 L378 1076" fill="none" stroke="#fff2b3" stroke-width="9" stroke-linecap="round"/>
+          </svg>
+        </figure>
       </section>
     </div>
     <div class="panel-stage" id="game">
       <section class="section feature">
         <div><h2>玩一关</h2><p>先到校门口找小开，再核对图书馆闭馆时间。找齐两条线索，把问题告诉维护者。</p><div class="actions"><a class="button" href="game.html#gate">开始校园挑战</a> <a class="button level-link" href="game.html#open-practice">查看关卡</a></div></div>
-        <img class="feature-art" src="mascot/yaoyao-campus-transparent.png" alt="鳐鳐按住闭馆时间便签，校园图上标出校门到图书馆的路线" width="1254" height="1254" loading="lazy">
+        <figure class="feature-visual" style="--art-ratio:1">
+          <img class="feature-art" src="mascot/yaoyao-campus-transparent.png" alt="鳐鳐按住闭馆时间便签，校园图上标出校门到图书馆的路线" width="1254" height="1254" loading="lazy">
+          <svg class="feature-effect" viewBox="0 0 1254 1254" aria-hidden="true">
+            <g fill="none" stroke="var(--cover-gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1">
+              <path class="route-light" d="M477 1033 V978 C478 931 566 933 562 849" pathLength="1"/>
+              <path class="route-light" d="M478 797 C488 749 457 738 429 739 H357 C310 739 300 712 344 693 C367 681 417 688 448 680 Q480 673 479 626" pathLength="1"/>
+            </g>
+          </svg>
+        </figure>
       </section>
     </div>
     <div class="panel-stage" id="animation">
@@ -169,6 +245,20 @@
   <form method="dialog"><button class="button" autofocus>关闭预览</button></form>
 </dialog>
 <script>
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add('play-effect');
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.45 });
+  document.querySelectorAll('.feature-visual').forEach(visual => {
+    const image = visual.querySelector('img');
+    if (image.complete && image.naturalWidth) observer.observe(visual);
+    else image.addEventListener('load', () => observer.observe(visual), { once: true });
+  });
+}
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 function setMenu(open) {
