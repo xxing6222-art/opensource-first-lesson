@@ -3,31 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>开源第一课｜认识身边的开源</title>
+<link rel="stylesheet" href="styles/common.css">
 <style>
-:root {
-  --ink:#15264b; --blue:#193e89; --sky:#c9e8ff;
-  --muted:#3e516e; --line:#9cb3d7; --paper:#f6faff; --hero-base:#101f51; --bar:64px;
-}
-* {box-sizing:border-box}
-html {scroll-padding-top:calc(var(--bar) + 16px)}
-body {margin:0;color:var(--ink);background:var(--paper);font:1rem/1.65 system-ui,sans-serif}
-h1,h2,p {margin:0}
-a {color:inherit}
-button {font:inherit;cursor:pointer}
-:focus-visible {outline:3px solid #245cba;outline-offset:4px}
-.wrap {width:min(1160px,100% - 32px);margin-inline:auto}
-header {position:sticky;top:0;z-index:2;background:#fff;border-bottom:2px solid var(--ink)}
-.bar {min-height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand {display:inline-flex;align-items:center;min-height:44px;gap:12px;font-size:1.2rem;font-weight:800;text-decoration:none}
-.brand-logo {display:block;flex:none;width:clamp(72px,10vw,100px);padding:4px 8px;background:#23305a;border-radius:8px}
-.brand-logo img {display:block;width:100%;height:auto}
-nav,.actions {display:flex;gap:8px;flex-wrap:wrap}
-nav a,.button,.menu {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 16px;border-radius:6px}
-nav a {text-decoration:none;color:var(--ink);font-weight:650}
-nav a:is([aria-current],:hover) {background:#e0efff;text-decoration:underline;text-underline-offset:4px}
-.menu {display:none;background:white;color:var(--ink);border:2px solid var(--ink);font-weight:700}
-.skip {position:fixed;top:8px;left:8px;z-index:4;background:white;padding:8px 16px;transform:translateY(-150%)}
-.skip:focus {transform:none}
+:root {--hero-base:#101f51}
 .hero {
   --cover-shade:linear-gradient(90deg,#101f51 0%,#101f51eb 32%,#101f5170 78%);
   color:#fff;
@@ -37,22 +15,19 @@ nav a:is([aria-current],:hover) {background:#e0efff;text-decoration:underline;te
 .cover > div {max-width:680px}
 .cover h1 {font-size:clamp(2.5rem,7.2vw,6rem);line-height:1.1;letter-spacing:-.055em;font-weight:800;text-wrap:balance}
 .cover p {max-width:31em;margin:24px 0 32px;color:#e0edff;font-size:clamp(1rem,2vw,1.2rem);text-wrap:pretty}
-.cover .actions {gap:12px}
-.button {border:1px solid #7893bf;border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700}
-.button:hover {background:#e0eeff}
-.primary {background:var(--blue);border-color:var(--blue);color:white}
-.primary:hover {background:#244fa1}
+.section .button:not(.primary,.level-link) {background:#3565a5;color:#fff;box-shadow:0 4px 10px #244a8138}
+.section .button:not(.primary,.level-link):hover {background:#28548e}
+.level-link {background:transparent;color:var(--blue);box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+.level-link:hover {background:#d5e7ff}
 .cover .button {min-height:52px;padding-inline:24px}
-.cover .primary {background:#c5e6ff;border-color:#c5e6ff;color:#13294e}
-.cover .primary:hover {background:#e3f3ff}
-.cover-secondary {background:#ffffff16;border-color:#a7c6ed;color:white;backdrop-filter:blur(12px)}
-.cover-secondary:hover {background:#ffffff30}
+.cover-browse {gap:12px;background:#c5e6ff;color:#13294e;box-shadow:0 6px 18px #07183865}
+.cover-browse:hover {background:#e3f3ff}
 .cover :focus-visible {outline-color:#a9daff}
 .panel-area {
   background:linear-gradient(180deg,var(--hero-base) 0,#344f82 48px,#bcdaff 192px,#e5f1ff 420px,var(--paper) 100%);
 }
 .panel-stage {
-  min-height:calc(100dvh - var(--bar));display:grid;align-items:center;
+  min-height:calc((100dvh - var(--bar)) * .86);display:grid;align-items:center;
   padding-block:32px;scroll-margin-top:-16px;
 }
 .section {
@@ -75,32 +50,25 @@ nav a:is([aria-current],:hover) {background:#e0efff;text-decoration:underline;te
 .feature-art {display:block;width:100%;height:auto;max-height:min(54dvh,520px);object-fit:contain;object-position:center right;border-radius:24px;align-self:center;translate:8px 0}
 #game .section {background:linear-gradient(135deg,#e5f3ffcf,#f6f9ffd9)}
 
-footer {padding-block:16px 32px}
-footer a {display:inline-flex;align-items:center;min-height:44px}
-[hidden] {display:none!important}
+.site-footer {background:#e8f2ff;padding-block:24px}
+.footer-inner {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-title {font-weight:750;color:var(--ink)}
+.footer-inner .button {background:#3565a5;color:#fff;box-shadow:0 4px 10px #244a8138}
+.footer-inner .button:hover {background:#28548e}
 @media(max-width:830px) {
-  .menu {display:inline-flex}
-  nav {position:absolute;top:100%;inset-inline:0;padding:8px 16px;background:#fff;border-bottom:2px solid var(--ink);max-height:70dvh;overflow:auto}
-  nav:not([data-open]) {display:none}
   .section > div {grid-template-columns:minmax(0,1fr);row-gap:8px}
   .section p {margin-top:0}
   .section .actions {grid-column:1;grid-row:auto;margin-top:8px}
 }
 @media(max-width:620px) {
-  .brand {gap:8px;font-size:1rem}
   .hero {--cover-shade:linear-gradient(90deg,#101f51ed,#101f51ad)}
   .cover {min-height:calc(76svh - var(--bar));padding-block:48px}
-  .panel-stage {padding-block:24px}
+  .panel-stage {min-height:0;padding-block:16px}
   .feature {grid-template-columns:minmax(0,1fr);min-height:0}
   .feature-art {width:calc(100% - 48px);max-height:min(32dvh,240px);margin:0 auto 24px;object-position:center;translate:none}
 }
-@media(prefers-reduced-motion:no-preference) {
-  html:focus-within {scroll-behavior:smooth}
-  .button {transition:background-color .18s ease-out,box-shadow .18s ease-out,translate .18s ease-out}
-}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .button:hover:not(:active) {translate:0 -2px;box-shadow:0 8px 20px #315a8c30}
-  .button:active {translate:0 1px}
+  .button.level-link:hover:not(:active) {translate:none;box-shadow:none}
 }
 </style>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -123,7 +91,7 @@ footer a {display:inline-flex;align-items:center;min-height:44px}
       <div>
         <h1 id="title">开源，就在身边</h1>
         <p>从扫码、导航和刷视频说起，认识身边的开源，再到校园里试着完成一次开源贡献。零基础也可以参加。</p>
-        <div class="actions"><a class="button primary" href="game.html#gate">直接玩一关</a><a class="button cover-secondary" href="#learn">浏览科普内容</a></div>
+        <a class="button cover-browse" href="#learn">浏览科普内容 <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -140,7 +108,7 @@ footer a {display:inline-flex;align-items:center;min-height:44px}
     </div>
     <div class="panel-stage" id="game">
       <section class="section feature">
-        <div><h2>玩一关</h2><p>先到校门口找小开，再核对图书馆闭馆时间。找齐两条线索，把问题告诉维护者。</p><div class="actions"><a class="button primary" href="game.html#gate">开始校园挑战</a> <a class="button" href="game.html#open-practice">查看关卡</a></div></div>
+        <div><h2>玩一关</h2><p>先到校门口找小开，再核对图书馆闭馆时间。找齐两条线索，把问题告诉维护者。</p><div class="actions"><a class="button" href="game.html#gate">开始校园挑战</a> <a class="button level-link" href="game.html#open-practice">查看关卡</a></div></div>
         <img class="feature-art" src="campus-map-art.webp" alt="校园地图插画" loading="lazy">
       </section>
     </div>
@@ -183,7 +151,12 @@ footer a {display:inline-flex;align-items:center;min-height:44px}
   </div>
   </div>
 </main>
-<footer class="wrap"><a href="#home">返回封面</a></footer>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-title">开源第一课</p>
+    <a class="button" href="#home">返回封面</a>
+  </div>
+</footer>
 <dialog aria-labelledby="preview-title">
   <h2 id="preview-title"></h2>
   <p class="preview-status">筹备中</p>
