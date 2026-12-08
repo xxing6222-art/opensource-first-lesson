@@ -9,7 +9,6 @@
   --hero-base:#071d42;
   --cover-blue:#68c5f5;
   --cover-gold:#ffc45e;
-  --cover-white:#fff;
 }
 .hero {
   --cover-shade:linear-gradient(90deg,#071d42 0%,#071d42eb 32%,#071d4270 78%);
@@ -35,16 +34,17 @@
   background:var(--hero-base);
 }
 .panel-area::before {
+  --blue-center:84% 47%;
+  --gold-center:93% 78%;
   content:"";
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
   background:
-    radial-gradient(ellipse 24% 9% at 91% 58%,color-mix(in srgb,var(--cover-gold) 44%,transparent),transparent),
-    radial-gradient(ellipse 37% 14% at 92% 24%,color-mix(in srgb,var(--cover-white) 40%,transparent),transparent),
-    radial-gradient(ellipse 70% 46% at 100% 43%,var(--cover-blue),transparent),
-    linear-gradient(165deg,var(--hero-base) 42%,#173f6d 74%,var(--cover-blue) 100%);
+    radial-gradient(ellipse 25% 22% at var(--gold-center),color-mix(in srgb,var(--cover-gold) 34%,transparent),transparent),
+    radial-gradient(ellipse 56% 70% at var(--blue-center),color-mix(in srgb,var(--cover-blue) 78%,transparent),transparent),
+    linear-gradient(138deg,var(--hero-base) 38%,#173f6d);
 }
 .panel-area::after {
   content:"";
@@ -115,6 +115,10 @@
   .section .actions {grid-column:1;grid-row:auto;margin-top:8px}
 }
 @media(max-width:620px) {
+  .panel-area::before {
+    --blue-center:73% 60%;
+    --gold-center:86% 84%;
+  }
   .hero {--cover-shade:linear-gradient(90deg,#071d42ed,#071d42ad)}
   .cover {min-height:calc(76svh - var(--bar));padding-block:48px}
   .panel-stage {min-height:0;padding-block:16px}
