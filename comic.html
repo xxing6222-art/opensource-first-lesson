@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开源漫画｜开源第一课</title>
+  <link rel="stylesheet" href="styles/common.css">
+  <link rel="stylesheet" href="styles/home-entry.css">
+  <style>
+    main.wrap {max-width: 840px; padding-block: clamp(24px, 6vw, 56px)}
+    h1 {font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2}
+    .comic-drawer {position: fixed; inset: 0 auto 0 0; width: min(24rem, 100% - 32px); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 16px; border: 0; background: var(--paper); color: var(--ink); overscroll-behavior: contain}
+    .comic-drawer::backdrop {background: #15264b70}
+    html:has(.comic-drawer[open]) {overflow: hidden}
+    .comic-drawer-top {display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px}
+    .comic-drawer-top h2 {font-size: 1.25rem}
+    .comic-contents, .comic-contents:not([data-open]) {display: block; position: static; padding: 0; border: 0; max-height: none; overflow: visible; background: transparent}
+    @media (prefers-reduced-motion: no-preference) {
+      .comic-drawer[open] {animation: comic-drawer-in 180ms ease-out}
+      @keyframes comic-drawer-in {from {transform: translateX(-100%)}}
+    }
+    .comic-list {
+      display: grid;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .comic-list a {width: 100%; justify-content: flex-start}
+    .comic-list a[aria-current] {background: var(--blue); color: #fff}
+    article {display: none}
+    article:target, main:not(:has(article:target)) article:first-of-type {display: block}
+    article {
+      margin-top: 28px;
+      padding: clamp(12px, 4vw, 28px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px #193e8910;
+    }
+    article:target {border-color: var(--blue)}
+    article h2 {margin: 0 0 12px; font-size: clamp(1.2rem, 3vw, 1.6rem)}
+    .comic-image, .comic-image img {display: block; width: 100%}
+    .comic-image img {height: auto; border-radius: 8px}
+    .chapter-links {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header>
+    <div class="wrap bar">
+      <div class="home-heading">
+        <button class="button" id="comic-toc-open" type="button" aria-haspopup="dialog" aria-controls="comic-toc">☰ 目录</button>
+        <a class="home-entry" href="index.html#home" aria-label="返回首页" title="返回首页"><span class="home-symbol" aria-hidden="true"></span></a>
+        <span class="brand">开源第一课</span>
+      </div>
+    </div>
+  </header>
+  <dialog class="comic-drawer" id="comic-toc" aria-labelledby="comic-toc-title">
+    <div class="comic-drawer-top">
+      <h2 id="comic-toc-title">漫画目录</h2>
+      <form method="dialog"><button class="button" aria-label="关闭目录" autofocus>×</button></form>
+    </div>
+    <nav class="comic-contents" aria-label="漫画章节">
+            <ol class="comic-list">
+              <li><a class="button" href="#comic-1">开源不是免费的软件</a></li>
+              <li><a class="button" href="#comic-2">图纸为什么要公开</a></li>
+              <li><a class="button" href="#comic-3">一张许可证</a></li>
+              <li><a class="button" href="#comic-4">第一次提交</a></li>
+              <li><a class="button" href="#comic-5">被拒绝之后</a></li>
+              <li><a class="button" href="#comic-6">不止程序员的事情</a></li>
+            </ol>
+    </nav>
+  </dialog>
+  <main class="wrap" id="main">
+    <h1>开源漫画</h1>
+    <article id="comic-1" aria-labelledby="title-1" tabindex="-1">
+      <h2 id="title-1">开源不是免费的软件</h2>
+      <a class="comic-image" href="media/comics/1.png" aria-label="查看《开源不是免费的软件》原图">
+        <img src="media/comics/1.png" width="1193" height="1975" alt="漫画《开源不是免费的软件》" loading="lazy">
+      </a>
+      <div class="chapter-links" role="navigation" aria-label="话数切换">
+        <a class="button primary" href="#comic-2">下一话</a>
+      </div>
+    </article>
+    <article id="comic-2" aria-labelledby="title-2" tabindex="-1">
+      <h2 id="title-2">图纸为什么要公开</h2>
+      <a class="comic-image" href="media/comics/2.png" aria-label="查看《图纸为什么要公开》原图">
+        <img src="media/comics/2.png" width="1193" height="1975" alt="漫画《图纸为什么要公开》" loading="lazy">
+      </a>
+      <div class="chapter-links" role="navigation" aria-label="话数切换">
+        <a class="button" href="#comic-1">上一话</a>
+        <a class="button primary" href="#comic-3">下一话</a>
+      </div>
+    </article>
+    <article id="comic-3" aria-labelledby="title-3" tabindex="-1">
+      <h2 id="title-3">一张许可证</h2>
+      <a class="comic-image" href="media/comics/3.png" aria-label="查看《一张许可证》原图">
+        <img src="media/comics/3.png" width="1193" height="1975" alt="漫画《一张许可证》" loading="lazy">
+      </a>
+      <div class="chapter-links" role="navigation" aria-label="话数切换">
+        <a class="button" href="#comic-2">上一话</a>
+        <a class="button primary" href="#comic-4">下一话</a>
+      </div>
+    </article>
+    <article id="comic-4" aria-labelledby="title-4" tabindex="-1">
+      <h2 id="title-4">第一次提交</h2>
+      <a class="comic-image" href="media/comics/4.png" aria-label="查看《第一次提交》原图">
+        <img src="media/comics/4.png" width="1193" height="1975" alt="漫画《第一次提交》" loading="lazy">
+      </a>
+      <div class="chapter-links" role="navigation" aria-label="话数切换">
+        <a class="button" href="#comic-3">上一话</a>
+        <a class="button primary" href="#comic-5">下一话</a>
+      </div>
+    </article>
+    <article id="comic-5" aria-labelledby="title-5" tabindex="-1">
+      <h2 id="title-5">被拒绝之后</h2>
+      <a class="comic-image" href="media/comics/5.png" aria-label="查看《被拒绝之后》原图">
+        <img src="media/comics/5.png" width="1193" height="1975" alt="漫画《被拒绝之后》" loading="lazy">
+      </a>
+      <div class="chapter-links" role="navigation" aria-label="话数切换">
+        <a class="button" href="#comic-4">上一话</a>
+        <a class="button primary" href="#comic-6">下一话</a>
+      </div>
+    </article>
+    <article id="comic-6" aria-labelledby="title-6" tabindex="-1">
+      <h2 id="title-6">不止程序员的事情</h2>
+      <a class="comic-image" href="media/comics/6.png" aria-label="查看《不止程序员的事情》原图">
+        <img src="media/comics/6.png" width="1193" height="1975" alt="漫画《不止程序员的事情》" loading="lazy">
+      </a>
+      <div class="chapter-links" role="navigation" aria-label="话数切换">
+        <a class="button" href="#comic-5">上一话</a>
+      </div>
+    </article>
+  </main>
+  <script>
+    const menu = document.querySelector('#comic-toc');
+    document.querySelector('#comic-toc-open').addEventListener('click', () => menu.showModal());
+    const chapterLinks = document.querySelectorAll('.comic-list a');
+
+    function updateCurrentChapter() {
+      const chapter = /^#comic-[1-6]$/.test(location.hash) ? location.hash : '#comic-1';
+      for (const link of chapterLinks) {
+        if (link.hash === chapter) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    menu.addEventListener('click', event => {
+      if (event.target === menu && event.clientX > menu.getBoundingClientRect().right) {
+        menu.close();
+        return;
+      }
+      const link = event.target.closest('.comic-list a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      menu.close();
+      if (link.hash === location.hash) document.querySelector(link.hash).focus();
+    });
+    window.addEventListener('hashchange', () => {
+      updateCurrentChapter();
+      if (/^#comic-[1-6]$/.test(location.hash)) {
+        document.querySelector(location.hash).focus({preventScroll: true});
+      }
+    });
+    updateCurrentChapter();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>看动画｜开源第一课</title>
+  <link rel="stylesheet" href="styles/common.css">
+  <style>
+    main.wrap {max-width: 920px; padding-block: clamp(28px, 6vw, 64px)}
+    h1 {font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2}
+    main > p {margin-top: 12px; color: var(--muted)}
+    video {
+      display: block;
+      width: 100%;
+      max-height: 72vh;
+      margin-top: 24px;
+      border-radius: 16px;
+      background: var(--ink);
+    }
+  </style>
+  <link rel="stylesheet" href="styles/home-entry.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header>
+    <div class="wrap bar">
+      <div class="home-heading"><a class="home-entry" href="index.html#home" aria-label="返回首页" title="返回首页"><span class="home-symbol" aria-hidden="true"></span></a><span class="brand">开源第一课</span></div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <h1 id="title">看动画</h1>
+    <p>跟着一个日常故事，看看我们每天用的软件里，开源是怎么发挥作用的。</p>
+    <video src="media/opensource-animation.mp4" controls playsinline preload="metadata" aria-labelledby="title">
+      <a href="media/opensource-animation.mp4">打开 MP4 视频</a>
+    </video>
+    <p id="playback-error" role="status" hidden>视频加载失败。请刷新页面，或<a href="media/opensource-animation.mp4">打开 MP4 视频</a>。</p>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const showPlaybackError = () => {
+      document.querySelector('#playback-error').hidden = false;
+    };
+    video.addEventListener('error', showPlaybackError);
+    if (video.error) showPlaybackError();
+  </script>
+</body>
+</html>

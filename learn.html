@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从扫码、导航和刷视频出发，认识开源、读懂许可证，找到第一次参与的方式。">
+  <title>认识开源｜开源第一课</title>
+  <link rel="stylesheet" href="styles/common.css">
+  <link rel="stylesheet" href="styles/learn.css">
+  <link rel="stylesheet" href="styles/home-entry.css">
+  <script src="scripts/learn.js" defer></script>
+  <script src="scripts/pointer-glow.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="learn-header">
+    <div class="wrap bar">
+      <div class="learn-header-start">
+        <button class="button" id="toc-open" type="button" aria-haspopup="dialog" aria-controls="lesson-toc">☰ 目录</button>
+        <a class="home-entry" href="index.html#home" aria-label="返回首页" title="返回首页"><span class="home-symbol" aria-hidden="true"></span></a>
+        <span class="brand">开源第一课</span>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+  <dialog class="lesson-toc" id="lesson-toc" aria-labelledby="toc-title">
+    <div class="toc-header">
+      <h2 id="toc-title">课程目录</h2>
+      <form method="dialog"><button class="button" aria-label="关闭目录" autofocus>×</button></form>
+    </div>
+    <nav class="chapter-nav" aria-label="章节与知识点">
+      <section>
+        <h3>从生活认识开源</h3>
+        <a href="#everyday">开场：原来我用过开源</a>
+        <a href="#scan-explanation-title">扫码识别与开源组件</a>
+        <a href="#source">什么是源代码</a>
+        <a href="#scenes">身边的开源软件、组件和数据</a>
+      </section>
+      <section>
+        <h3>读懂开源许可</h3>
+        <a href="#rights-title">使用、修改和再分发</a>
+        <a href="#compare-title">免费、公开源码与开源</a>
+        <a href="#license">查找许可证与素材授权</a>
+      </section>
+      <section>
+        <h3>看懂项目协作</h3>
+        <a href="#collaboration-title">谁发现、改进和发布</a>
+        <a href="#tools">用开源工具做一件事</a>
+        <a href="#contribute">文档、翻译与测试</a>
+        <a href="#issue-feedback">Issue 与问题反馈</a>
+        <a href="#repo-walkthrough-title">修正 README 的完整案例</a>
+        <a href="#repo-files">仓库、README 和贡献指南</a>
+        <a href="#repo-review">PR、审阅与合并</a>
+        <a href="#repo-terms">Fork、Clone 与 Git 协作</a>
+      </section>
+      <section>
+        <h3>第一次参与</h3>
+        <a href="#start-title">找项目、试用、反馈</a>
+        <a href="#recap-title">课后回顾</a>
+      </section>
+    </nav>
+  </dialog>
+  <main id="content" tabindex="-1">
+    <div class="scan-story">
+      <div class="wrap scan-story-grid">
+    <section class="story-opening" id="everyday" aria-labelledby="page-title">
+      <div class="story-intro">
+        <div>
+          <h1 id="page-title">原来，<br>我用过开源</h1>
+          <p class="lead">手机如何从一张黑白图里读出网址？有些应用会用开源组件识别二维码。</p>
+          <a class="story-next" href="#scan-explanation-title">看看手机怎么识别 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+        <div class="scan-lesson">
+        <figure class="scan-figure">
+          <div class="scan-window" aria-hidden="true">
+            <span class="scan-corner top-left"></span><span class="scan-corner top-right"></span>
+            <span class="scan-corner bottom-left"></span><span class="scan-corner bottom-right"></span>
+            <div class="code-pattern">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="scan-line"></span>
+          </div>
+          <div class="scan-visual-state" aria-hidden="true">
+            <p class="scan-capture">镜头画面</p>
+            <p class="scan-decoded">读取到的网址 <code>example.org/menu</code></p>
+          </div>
+          <figcaption>
+            <ol class="flow scan-flow" aria-label="扫码过程">
+              <li>拍到图案</li><li><strong>识别内容</strong></li><li>打开网址</li>
+            </ol>
+          </figcaption>
+          <div class="scan-demo" id="scan-demo" hidden>
+            <button class="button hero-button" id="scan-toggle" type="button" aria-pressed="false">识别二维码</button>
+            <p id="scan-result" role="status"></p>
+          </div>
+        </figure>
+        <section class="scan-explanation" aria-labelledby="scan-explanation-title">
+          <h2 id="scan-explanation-title" tabindex="-1">一张图，怎么变成网址？</h2>
+          <p class="lead">识别程序先找到二维码的图案，再读出图案里的信息。扫菜单码时，读到的通常是一个网址。</p>
+          <p>这一步可以由开源组件完成。应用拿到网址后，再打开菜单页。</p>
+        </section>
+        </div>
+    <section class="source-story" id="source" tabindex="-1" aria-labelledby="source-title">
+      <div class="source-intro">
+        <div>
+          <h2 id="source-title">软件的「源」是什么？</h2>
+          <p class="lead">刚才从图案里读出网址，靠的是一组写好的指令。拍照裁剪也是同样的道理。</p>
+          <p>你点一下「裁剪」，照片就变小了。要保留哪些像素、怎样保存新图片，这些指令写在<strong>源代码</strong>里。</p>
+          <p>开源软件提供源代码，也通过许可证授予使用、修改和再分发的权利。</p>
+        </div>
+        <div class="diagram">
+          <div class="source-art" aria-hidden="true">
+            <span class="photo-art"><i></i></span>
+            <span class="art-arrow">→</span>
+            <span class="code-art"><i></i><i></i><i></i></span>
+          </div>
+          <dl>
+            <div><dt>你看到的操作</dt><dd>裁剪照片</dd></div>
+            <div><dt>代码里的步骤</dt><dd><ol class="flow" aria-label="裁剪照片的步骤"><li>读取选区</li><li>保留选中像素</li><li>保存新图片</li></ol></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="lesson-followup">
+        <p class="lesson-takeaway">源代码是开发者用来构建和修改软件的代码。读代码可以帮助理解功能是怎么实现的。</p>
+        <ul class="example-pair example-list">
+          <li>裁剪照片时，源代码决定怎么读取选区、保留像素并保存图片。</li>
+          <li>点下「只看本周」时，日历源代码会判断每场活动的日期是否落在本周。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="source-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="source-quiz">想弄清计算器怎样处理小数，最直接该看哪一项？</h3>
+          <details name="source-choices" class="other-choice">
+            <summary>软件下载页面</summary>
+            <p><strong>再想想。</strong>下载页一般介绍功能和获取方式，很少展示具体计算规则。</p>
+          </details>
+          <details name="source-choices" class="other-choice">
+            <summary>程序窗口的截图</summary>
+            <p><strong>再想想。</strong>截图能看到一次结果，难以看出程序处理其他输入时用的规则。</p>
+          </details>
+          <details name="source-choices" class="correct-choice">
+            <summary>实现计算规则的源代码</summary>
+            <p><strong>答对了。</strong>这部分代码会写出小数如何计算和处理。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+      </div>
+    </div>
+
+    <section class="slide wrap" id="scenes" tabindex="-1" aria-labelledby="scenes-title">
+      <h2 id="scenes-title">开源，还藏在哪些地方？</h2>
+      <p class="lead">有些开源软件可以直接打开使用，有些开源组件在应用背后处理一个具体任务。</p>
+      <dl class="cards scene-cards everyday-cards">
+        <div><dt><span class="lesson-icon" aria-hidden="true">▦</span>扫码点餐</dt><dd>识别组件可以从二维码图片里读出菜单网址。</dd></div>
+        <div><dt><span class="lesson-icon mint" aria-hidden="true">⌖</span>看地图找路</dt><dd>导航服务可以用 OpenStreetMap 等开放地图数据展示道路和地点。地图数据也有自己的许可。</dd></div>
+        <div><dt><span class="lesson-icon lilac" aria-hidden="true">▶</span>刷短视频</dt><dd>开源工具可以参与压缩文件、转换格式，再把视频交给后续环节。</dd></div>
+        <div><dt><span class="lesson-icon" aria-hidden="true">▱</span>打开网页</dt><dd>Chromium 是一个开源浏览器项目，可以作为一些浏览器的技术基础。</dd></div>
+        <div><dt><span class="lesson-icon peach" aria-hidden="true">✦</span>给社团做海报</dt><dd>可以直接打开 Inkscape，设计文字、图形和版面。</dd></div>
+      </dl>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">看到一个开源组件时，先弄清它在产品里负责哪一步。</p>
+        <ul class="example-pair example-list">
+          <li>扫码应用可以用开源组件把二维码图案读成网址。这里说的是识别组件。</li>
+          <li>海报可以直接在 Inkscape 里制作。这里说的是一款完整的开源软件。导航还可能采用单独授权的开放地图数据。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="scenes-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="scenes-quiz">某导航 App 使用了开放地图数据。据此可以判断什么？</h3>
+          <details name="scenes-choices" class="other-choice">
+            <summary>整个 App 都开源</summary>
+            <p><strong>再想想。</strong>地图数据的授权范围只覆盖相应数据。App 的程序还要单独判断。</p>
+          </details>
+          <details name="scenes-choices" class="correct-choice">
+            <summary>它用了开放数据，App 是否开源要另查</summary>
+            <p><strong>答对了。</strong>地图数据和 App 程序是不同的对象，需要分别看授权。</p>
+          </details>
+          <details name="scenes-choices" class="other-choice">
+            <summary>App 一定免费下载</summary>
+            <p><strong>再想想。</strong>下载价格由发布者决定，地图数据的许可无法说明价格。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide wrap" aria-labelledby="rights-title">
+      <h2 id="rights-title">拿到开源代码，可以做什么？</h2>
+      <p class="lead">假设你找到一个开源的校园活动日历。</p>
+      <dl class="cards rights-cards" id="rights-summary">
+        <div><dt><span class="lesson-icon" aria-hidden="true">◎</span>可看</dt><dd>读一读代码，看看活动是怎么按日期排好的。</dd></div>
+        <div><dt><span class="lesson-icon mint" aria-hidden="true">▶</span>可用</dt><dd>把日历用在自己社团的活动页上。</dd></div>
+        <div><dt><span class="lesson-icon lilac" aria-hidden="true">✎</span>可改</dt><dd>加一个「只看本周」的筛选按钮。</dd></div>
+        <div><dt><span class="lesson-icon peach" aria-hidden="true">↗</span>可再分发</dt><dd>按许可证条件，把改过的版本发给别的社团。</dd></div>
+      </dl>
+      <div class="calendar-lab" id="calendar-lab" hidden>
+        <div class="calendar-controls" role="group" aria-label="选择日历演示状态">
+          <button class="button" type="button" data-calendar="read" aria-pressed="true">可看</button>
+          <button class="button" type="button" data-calendar="use" aria-pressed="false">可用</button>
+          <button class="button" type="button" data-calendar="edit" aria-pressed="false">可改</button>
+          <button class="button" type="button" data-calendar="share" aria-pressed="false">可再分发</button>
+        </div>
+        <div class="calendar-preview">
+          <p class="calendar-heading"><span class="lesson-icon" aria-hidden="true">▦</span>校园活动日历</p>
+          <div role="status">
+            <div data-calendar-panel="read">
+              <p>查看代码里的排序规则，看看活动怎样按日期出现。</p>
+              <pre><code>events.sort((a, b) =&gt; a.date - b.date);</code></pre>
+            </div>
+            <div data-calendar-panel="use" hidden>
+              <p>把原版日历嵌入社团活动页，就可以用它展示活动。</p>
+              <p class="calendar-event">周三 · 社团招新</p>
+            </div>
+            <div data-calendar-panel="edit" hidden>
+              <p>修改日历，给活动列表加上「只看本周」。</p>
+            </div>
+            <div data-calendar-panel="share" hidden>
+              <p>分享改过的版本时，按适用的许可证打包文件。</p>
+              <p class="calendar-event"><code>calendar.zip</code> · 修改后的代码和许可声明</p>
+            </div>
+          </div>
+          <div id="calendar-filter" hidden>
+            <label class="calendar-check"><input type="checkbox" id="this-week"> 只看本周</label>
+            <ul class="calendar-events" aria-live="polite">
+              <li>本周三 · 社团招新</li>
+              <li id="next-week-event">下周一 · 读书分享</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">开源许可证给人使用、修改和再分发代码的权利。读源码时，也可以了解软件怎样运作。</p>
+        <ul class="example-pair example-list">
+          <li>在校园日历里，可以读排序规则、把日历装到社团页、加筛选，再按许可分享改版。</li>
+          <li>在字幕工具里，可以读换行规则、用工具剪片、改默认字幕样式，再按许可把改版发给同学。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="rights-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="rights-quiz">你给开源日历加了筛选，再把改好的软件发给其他社团。直接涉及哪两项权利？</h3>
+          <details name="rights-choices" class="correct-choice">
+            <summary>修改、再分发</summary>
+            <p><strong>答对了。</strong>添加筛选是修改。把改后的软件副本交给别人是再分发。</p>
+          </details>
+          <details name="rights-choices" class="other-choice">
+            <summary>查看、使用</summary>
+            <p><strong>再想想。</strong>你做了代码改动，还把软件副本发给了别人，已经超出查看和运行。</p>
+          </details>
+          <details name="rights-choices" class="other-choice">
+            <summary>修改、使用</summary>
+            <p><strong>再想想。</strong>你确实做了修改，向他人发送改版还涉及再分发。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="compare-title">
+      <div class="slide wrap">
+        <h2 id="compare-title">免费、源码公开、开源，有什么区别？</h2>
+        <p class="lead">三个扫码工具看起来一样，但它们提供的信息不同。</p>
+        <dl class="cards compare-cards">
+          <div><dt>免费下载</dt><dd>下载这个版本无需付费。</dd></div>
+          <div><dt>源码公开</dt><dd>代码可以查看。修改和再分发的权限还要看授权。</dd></div>
+          <div><dt>源码附 MIT 许可证</dt><dd>可以按 MIT 许可证使用、修改和分享这份代码。</dd></div>
+        </dl>
+        <p class="note">价格说明怎么下载或购买，许可证说明你可以怎么用。开源项目也可以提供收费的安装部署、培训或技术支持。</p>
+      </div>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">价格说明怎么获得软件。源码公开说明代码看得见。能怎么使用、修改和再分发，要看授权。</p>
+        <ul class="example-pair example-list">
+          <li>扫码工具免费下载，但只提供安装包。你能免费获得这个版本。</li>
+          <li>另一个项目用 MIT 开源，同时提供收费部署。用户按许可使用软件，也可以付费请团队代为安装。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="compare-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="compare-quiz">社团报名页公开了源码，你找不到许可证。想改完再分享，应该怎么做？</h3>
+          <details name="compare-choices" class="other-choice">
+            <summary>代码看得见，可以直接发布</summary>
+            <p><strong>再想想。</strong>公开可见本身无法说明修改和再分发已获授权。</p>
+          </details>
+          <details name="compare-choices" class="correct-choice">
+            <summary>先找项目说明，找不到对应授权就向作者确认</summary>
+            <p><strong>答对了。</strong>先核对你想修改和分享的文件是否有适用授权。</p>
+          </details>
+          <details name="compare-choices" class="other-choice">
+            <summary>保留作者名字就能发布</summary>
+            <p><strong>再想想。</strong>署名可能是许可的一项条件。仍需确认作者授予哪些权利。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide wrap split" id="license" aria-labelledby="license-title">
+      <div>
+        <h2 id="license-title">改完想分享，先看哪里？</h2>
+        <p class="lead">你给一款采用 MIT 许可证的日历加上了活动分类。把修改后的版本发给朋友时，记得保留原有的版权声明和许可声明。</p>
+        <p>项目里的插图、字体和代码可能各有授权。如果一起发布，就分别查看对应的许可说明。</p>
+      </div>
+      <div class="file-panel">
+        <div class="license-art" aria-hidden="true"><i></i><strong>MIT</strong></div>
+        <p>项目文件夹</p>
+        <ul>
+          <li>日历代码</li>
+          <li>插图和字体</li>
+          <li><details class="repo-extra"><summary><strong><code>LICENSE</code></strong> <span>查看示例许可证信息</span></summary><p>这个示例的日历代码采用 MIT。分发代码副本时，保留原版权和许可声明。实际项目可能采用 Apache-2.0、GPL 等其他许可证，使用前要读项目标明的适用条款。</p></details></li>
+        </ul>
+      </div>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">发布前找到适用的许可证，确认它覆盖哪些文件，以及分发时需要保留哪些声明。</p>
+        <ul class="example-pair example-list">
+          <li>按 MIT 分发日历的改版时，保留适用的版权和许可声明。</li>
+          <li>海报工程里的代码、字体和插图可能来自不同作者。打包分享时分别核对授权。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="license-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="license-quiz">项目说明写着「代码采用 MIT」，插图没有单独说明。可以直接把插图用于社团宣传吗？</h3>
+          <details name="license-choices" class="other-choice">
+            <summary>可以，插图和代码在同一个仓库</summary>
+            <p><strong>再想想。</strong>同一个仓库能存放不同作者或不同授权的文件。</p>
+          </details>
+          <details name="license-choices" class="other-choice">
+            <summary>可以，只要注明仓库链接</summary>
+            <p><strong>再想想。</strong>链接有助于追溯来源。是否允许复用仍要看插图的授权。</p>
+          </details>
+          <details name="license-choices" class="correct-choice">
+            <summary>先查插图来源和授权，必要时向权利人确认</summary>
+            <p><strong>答对了。</strong>这里明确标注了代码的许可。需要另外确认它是否覆盖插图。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="collaboration-title">
+      <div class="slide wrap">
+        <h2 id="collaboration-title">一个开源项目怎么变得更好？</h2>
+        <p class="lead">校园日历在手机上显示不全。三个人接力，让下一位同学看到了完整的活动地点。</p>
+        <ol class="cards steps flow-steps" aria-label="改进日历的过程">
+          <li><span class="lesson-icon" aria-hidden="true">⌕</span><strong>发现问题</strong><p>使用者记下出问题的页面，附上手机截图。</p></li>
+          <li><span class="lesson-icon lilac" aria-hidden="true">✎</span><strong>改进版面</strong><p>参与者根据线索找到问题，让较长的地点可以换行。</p></li>
+          <li><span class="lesson-icon mint" aria-hidden="true">✓</span><strong>核对并发布</strong><p>维护者检查改动，把修正放进下一个版本。</p></li>
+        </ol>
+      </div>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">项目改进通常经过提出线索、修改和核对，之后才能进入发布。</p>
+        <ul class="example-pair example-list">
+          <li>有人提供日历在手机上显示不全的截图。参与者修正排版，维护者确认后发布。</li>
+          <li>用户发现安装教程漏了一步，补上验证过的命令。另一位用户跟着新版说明完成安装。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="collaboration-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="collaboration-quiz">参与者提交了修复，但项目尚未核对。接下来最适合做什么？</h3>
+          <details name="collaboration-choices" class="correct-choice">
+            <summary>提供验证方法，等待维护者核对</summary>
+            <p><strong>答对了。</strong>验证方法能帮助维护者判断改动是否解决问题。</p>
+          </details>
+          <details name="collaboration-choices" class="other-choice">
+            <summary>通知用户重装，修复已经发布</summary>
+            <p><strong>再想想。</strong>提交改动和发布版本是两个阶段。先确认项目的发布状态。</p>
+          </details>
+          <details name="collaboration-choices" class="other-choice">
+            <summary>另开一个完全相同的问题</summary>
+            <p><strong>再想想。</strong>原有讨论已经记录了问题和修复，可以在那里补充验证线索。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide wrap" id="tools" tabindex="-1" aria-labelledby="tools-title">
+      <h2 id="tools-title">今天就能用开源做什么？</h2>
+      <p class="lead">从手头的一件小事开始，先做出一个看得见的成果。</p>
+      <dl class="cards tool-cards">
+        <div><dt><span class="lesson-icon peach" aria-hidden="true">✦</span>社团海报</dt><dd><strong>Inkscape</strong><p>排好标题、时间和地点，导出一张海报。</p></dd></div>
+        <div><dt><span class="lesson-icon lilac" aria-hidden="true">▶</span>活动回顾</dt><dd><strong>Kdenlive</strong><p>把三段视频剪在一起，再加上字幕。</p></dd></div>
+        <div><dt><span class="lesson-icon mint" aria-hidden="true">▦</span>报名统计</dt><dd><strong>LibreOffice Calc</strong><p>整理一张报名表，画出各场次的人数图。</p></dd></div>
+        <div><dt><span class="lesson-icon" aria-hidden="true">≡</span>数据作业</dt><dd><strong>Jupyter Notebook</strong><p>用一份笔记本记录问题、计算过程和图表。</p></dd></div>
+      </dl>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">先确认你想交付什么，再挑工具并完成一个小成果。</p>
+        <ul class="example-pair example-list">
+          <li>排一张包含时间和地点的招新海报，可以从 Inkscape 的排版和导出开始。</li>
+          <li>给活动回顾加字幕，可以试着用 Kdenlive 导入短片、加一行字幕并导出一段预览。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="tools-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="tools-quiz">你只想把各场报名人数汇总成柱状图。最适合先做哪一步？</h3>
+          <details name="tools-choices" class="other-choice">
+            <summary>先学会读绘图软件的全部源代码</summary>
+            <p><strong>再想想。</strong>你的目标是一张统计图。可以直接从录入数字和生成图表开始。</p>
+          </details>
+          <details name="tools-choices" class="correct-choice">
+            <summary>在 LibreOffice Calc 整理数据并试做一张图</summary>
+            <p><strong>答对了。</strong>这一步能快速验证工具能否交付你需要的统计图。</p>
+          </details>
+          <details name="tools-choices" class="other-choice">
+            <summary>先修改视频编辑器的字幕文件</summary>
+            <p><strong>再想想。</strong>字幕文件适合视频任务，这次需要处理的是表格数据。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="contribute" tabindex="-1" aria-labelledby="contribute-title">
+      <div class="slide wrap">
+        <h2 id="contribute-title">不会写代码，也能贡献吗？</h2>
+        <p class="lead">从你平时会做的事情里，挑一件能帮到下一位使用者的事。</p>
+        <dl class="cards scene-cards">
+          <div><dt><span class="lesson-icon" aria-hidden="true">⌕</span>发现问题</dt><dd>说清按钮在哪一页被挡住，附上能帮助定位的线索。</dd></div>
+          <div><dt><span class="lesson-icon lilac" aria-hidden="true">✎</span>改进说明</dt><dd>安装教程漏了一步，把实际做成功的步骤补上。</dd></div>
+          <div><dt><span class="lesson-icon mint" aria-hidden="true">译</span>翻译文字</dt><dd>项目有翻译流程时，帮忙翻译一条界面提示。</dd></div>
+          <div><dt><span class="lesson-icon peach" aria-hidden="true">▧</span>补充配图</dt><dd>给难懂的操作说明加一张截图或示意图。</dd></div>
+          <div><dt><span class="lesson-icon" aria-hidden="true">✓</span>帮忙测试</dt><dd>用自己的设备试一遍新版本，反馈哪个环节出了问题。</dd></div>
+        </dl>
+      </div>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">反馈、文档、翻译和测试都可以帮助项目改进，按项目给出的入口提交。</p>
+        <ul class="example-pair example-list">
+          <li>照着安装文档走一遍，发现漏了必要步骤，可以补一段验证过的说明。</li>
+          <li>发现新版本在较小的屏幕上按钮被挡住，可以记录设备和页面，并帮助验证修复。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="contribute-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="contribute-quiz">你找到安装教程的一步遗漏，哪种做法最能帮到下一位用户？</h3>
+          <details name="contribute-choices" class="other-choice">
+            <summary>给项目点个赞</summary>
+            <p><strong>再想想。</strong>点赞可以表达支持，维护者仍然不知道教程漏了哪一步。</p>
+          </details>
+          <details name="contribute-choices" class="other-choice">
+            <summary>只留言说教程不好用</summary>
+            <p><strong>再想想。</strong>这条反馈缺少具体位置和可核对的步骤。</p>
+          </details>
+          <details name="contribute-choices" class="correct-choice">
+            <summary>指出教程位置，并提供自己验证过的补充步骤</summary>
+            <p><strong>答对了。</strong>维护者可以复查这段说明，再决定是否更新文档。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide wrap split" id="issue-feedback" aria-labelledby="feedback-title">
+      <div>
+        <h2 id="feedback-title">怎么把一个问题说清楚？</h2>
+        <p class="lead">遇到「网站坏了」这样的情况，试着写下你在哪一页、做了什么、实际看到了什么，以及你期待的结果。</p>
+        <p>项目可以用<strong>议题（Issue）</strong>记录问题和讨论建议。提交前先搜一搜，已有同类议题时，可以在原记录补充线索。</p>
+        <p class="note"><strong>缺陷报告（Bug Report）</strong>记录已有功能哪里出了错，例如活动地点被截断。<strong>功能建议（Feature Request）</strong>说明想增加什么、能解决什么需求，例如给日历加一个夜间模式。</p>
+      </div>
+      <div class="feedback-card">
+        <p><span class="lesson-icon lilac" aria-hidden="true">▤</span><strong>示例</strong> · 活动地点在手机上显示不全</p>
+        <dl>
+          <dt>怎么遇到的</dt><dd>打开活动列表，点进任意一场活动。</dd>
+          <dt>实际看到的</dt><dd>地点只显示前半段，滑动页面也看不全。</dd>
+          <dt>希望看到的</dt><dd>较长的地点说明可以换行显示。</dd>
+        </dl>
+        <details>
+          <summary>写一条反馈草稿</summary>
+          <div class="feedback-fields" id="feedback-fields" hidden>
+            <label>实际看到的<textarea id="feedback-actual" rows="2" placeholder="例如：活动地点只能看到前半段"></textarea></label>
+            <label>希望看到的<textarea id="feedback-expected" rows="2" placeholder="例如：较长的地点说明可以换行"></textarea></label>
+            <p><strong>草稿预览</strong></p>
+          </div>
+          <p id="feedback-template">问题：<br>怎么遇到的：<br>实际看到的：<br>希望看到的：</p>
+          <button class="button" id="copy-feedback" type="button" hidden>复制反馈草稿</button>
+          <p class="copy-status" id="copy-status" role="status"></p>
+        </details>
+      </div>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">好反馈要说清在哪里发生、怎么遇到、实际结果和预期结果。</p>
+        <ul class="example-pair example-list">
+          <li>日历地点被截断时，记录打开的活动、操作步骤和希望看到的完整显示。</li>
+          <li>新版首页白屏时，补上浏览器或设备信息、触发入口、出现频率，以及可公开的截图。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="feedback-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="feedback-quiz">下面哪条反馈最容易让维护者复现白屏？</h3>
+          <details name="feedback-choices" class="correct-choice">
+            <summary>安卓手机用 Chrome，点首页「活动」后连续三次白屏。预期打开活动列表</summary>
+            <p><strong>答对了。</strong>包含设备环境、触发动作、出现频率和预期结果。</p>
+          </details>
+          <details name="feedback-choices" class="other-choice">
+            <summary>新版坏了，赶紧修</summary>
+            <p><strong>再想想。</strong>看不出在哪个页面出现了什么问题，也缺少触发步骤。</p>
+          </details>
+          <details name="feedback-choices" class="other-choice">
+            <summary>我以前用过，这次体验不好</summary>
+            <p><strong>再想想。</strong>可以继续补充版本、发生位置和看到的现象。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="repo-walkthrough-title">
+      <div class="slide wrap">
+        <h2 id="repo-walkthrough-title">修正 README 里的一处错误</h2>
+        <p class="lead">校园日历的 README 把「活动列表」写成了「活动清单」。跟着这个示例，从项目首页找到说明，再看一处文字改动怎样被采纳。</p>
+        <h3 id="repo-files">先看项目首页</h3>
+        <p><strong>仓库（Repository / Repo）</strong>是存放项目文件和修改历史的地方。打开仓库首页，通常可以从文件列表找到代码和这些说明文件。</p>
+        <dl class="cards">
+          <div><dt><span class="lesson-icon" aria-hidden="true">≡</span><code>README</code></dt><dd>项目说明。先读它，了解项目用途、怎么开始使用，以及教程写在哪。</dd></div>
+          <div><dt><span class="lesson-icon lilac" aria-hidden="true">▤</span><code>LICENSE</code></dt><dd>许可证文件。查它来确认相关文件怎么用、怎么分享。</dd></div>
+          <div><dt><span class="lesson-icon mint" aria-hidden="true">↗</span><code>CONTRIBUTING</code></dt><dd>贡献指南。有这个文件时，先看项目希望你怎么报告问题和提交修改。有时指南也会放在 README 或项目网站。</dd></div>
+        </dl>
+        <h3 id="repo-review">看问题，再看具体改动</h3>
+        <dl class="cards">
+          <div><dt>议题（Issue）</dt><dd>使用者留言：「入门步骤第 2 步写着『活动清单』，实际按钮叫『活动列表』。按教程里的词找不到入口。」这条记录把问题说清楚了。</dd></div>
+          <div><dt>合并请求（Pull Request / PR）</dt><dd>贡献者提出把 README 里的「活动清单」改成「活动列表」。打开 PR 的变更记录，可以看到删掉了什么、加上了什么。</dd></div>
+          <div><dt>审阅（Review）与合并（Merge）</dt><dd>维护者核对界面文字，并在 PR 里留下反馈。「已合并」表示改动收进了目标分支。是否已随新版发布，还要看发布记录。</dd></div>
+        </dl>
+        <p class="note">使用者（User）在用软件，贡献者（Contributor）提供线索或改进，维护者（Maintainer）审阅修改并维护项目。同一个人可以承担多个角色。文档、翻译、测试和反馈都能帮助项目持续改进。</p>
+        <div class="pr-flow" aria-label="提出修改的两条路径">
+          <ul class="flow-branches">
+            <li>需要讨论时，先开 Issue</li>
+            <li>指南允许时，直接准备修改</li>
+          </ul>
+          <ol class="flow" aria-label="提交修改后的步骤">
+            <li>发起 PR</li><li>审阅改动</li><li>通过后合并</li>
+          </ol>
+        </div>
+        <p class="note">是否先开 Issue、是否需要 Fork，取决于贡献指南和仓库权限。</p>
+        <details class="repo-extra" id="repo-terms">
+          <summary>上机前认识几个协作术语</summary>
+          <dl class="example-pair">
+            <div><dt>Git 与 GitHub</dt><dd>Git 管理文件的修改历史。GitHub 提供仓库托管，以及 Issue、PR 等协作功能。</dd></div>
+            <div><dt>派生仓库（Fork）与克隆（Clone）</dt><dd>Fork 在平台上创建一份派生仓库。Clone 把仓库复制到本地电脑。没有权限给原仓库推送分支时，项目可能要求先 Fork。</dd></div>
+            <div><dt>分支（Branch）与提交（Commit）</dt><dd>分支让你在一条独立的修改线上工作。提交把这次 README 改动连同说明记入 Git 历史。</dd></div>
+            <div><dt>推送（Push）</dt><dd>推送把提交发送到远程仓库。然后可以从包含改动的分支发起 PR，请项目审阅。</dd></div>
+          </dl>
+        </details>
+        <div class="lesson-quiz" role="group" aria-labelledby="repo-walkthrough-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="repo-walkthrough-quiz">你的 PR 显示「已合并」。可以确认哪件事？</h3>
+          <details name="repo-choices" class="other-choice"><summary>新版已经发布</summary><p><strong>再想想。</strong>合并和发布是不同阶段。新版是否已发布，要看项目的发布记录。</p></details>
+          <details name="repo-choices" class="correct-choice"><summary>改动已经进入 PR 的目标分支</summary><p><strong>答对了。</strong>可以再打开 PR 的变更记录，看具体哪些文件被修改。</p></details>
+          <details name="repo-choices" class="other-choice"><summary>每次改动都必须先开 Issue</summary><p><strong>再想想。</strong>要不要开 Issue 取决于项目指南。PR 本身就能用来提交具体改动。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="start-title">
+      <div class="slide wrap">
+        <h2 id="start-title">如果我今天就想开始呢？</h2>
+        <ol class="cards steps flow-steps" aria-label="第一次参与的步骤">
+          <li><span class="lesson-icon" aria-hidden="true">⌕</span><strong>找一个项目</strong><p>选一款自己用过或想试的工具，打开官网或项目仓库，看看它能做什么。</p></li>
+          <li><span class="lesson-icon peach" aria-hidden="true">✦</span><strong>做一件小事</strong><p>导出一张海报、跟做一段教程，或者整理一张表。</p></li>
+          <li><span class="lesson-icon mint" aria-hidden="true">▤</span><strong>反馈一个发现</strong><p>遇到可以改进的地方，看看贡献指南，通过项目提供的入口说明情况。</p></li>
+        </ol>
+      </div>
+      <div class="wrap lesson-followup">
+        <p class="lesson-takeaway">选一个自己想用的项目，完成一件小事，有发现再通过适当入口反馈。</p>
+        <ul class="example-pair example-list">
+          <li>想做海报，就先跟官方教程导出一张小图。发现教程漏步骤，再去看贡献指南。</li>
+          <li>已经在用某款工具时，遇到问题可以先搜索已有记录，有同样的问题就补充新的线索。</li>
+        </ul>
+        <div class="lesson-quiz" role="group" aria-labelledby="start-quiz">
+          <p class="quiz-label">随堂自测</p>
+          <h3 id="start-quiz">你搜到一个已经有人报告的问题，自己还能补充另一台设备上的结果。该怎么做？</h3>
+          <details name="start-choices" class="other-choice">
+            <summary>另开一个标题相同的新问题</summary>
+            <p><strong>再想想。</strong>重复记录会让相关线索分散。先看原记录和项目说明。</p>
+          </details>
+          <details name="start-choices" class="correct-choice">
+            <summary>按项目说明，在原记录补充新设备和复现结果</summary>
+            <p><strong>答对了。</strong>相关线索集中在一处，便于维护者比较设备差异。</p>
+          </details>
+          <details name="start-choices" class="other-choice">
+            <summary>只复制原帖内容再发一遍</summary>
+            <p><strong>再想想。</strong>重复同样的描述没有增加新信息。设备和复现结果才是这次有用的线索。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="recap" aria-labelledby="recap-title">
+      <div class="slide wrap">
+        <h2 id="recap-title">下次遇到开源项目，先问三个问题</h2>
+        <dl class="cards recap-cards">
+          <div><dt>它能帮我做什么？</dt><dd>读项目说明，挑一件小事试用。</dd></div>
+          <div><dt>我能把它改完发给别人吗？</dt><dd>找许可证，查看使用和分发条件。</dd></div>
+          <div><dt>我可以贡献什么？</dt><dd>从自己遇到的问题或读过的文档里找一件小事。</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="button hero-button" href="index.html#learn">返回首页</a>
+          <a class="button recap-top" href="#top">回到开头 ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
